@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  core:
+    build: ./core
+    environment:
+      - ZMQ_PUB_PORT=5555
+      - ZMQ_SNAPSHOT_PORT=5556
+      - UPDATE_INTERVAL=1.0
+    ports:
+      - "5555:5555"
+      - "5556:5556"
+    networks:
+      - bitcoin-net
+
+  replica-1:
+    build: ./replica
+    environment:
+      - CORE_HOST=core
+      - ZMQ_PUB_PORT=5555
+      - ZMQ_SNAPSHOT_PORT=5556
+    ports:
+      - "8001:8000"
+    depends_on:
+      - core
+    networks:
+      - bitcoin-net
+
+  replica-2:
+    build: ./replica
+    environment:
+      - CORE_HOST=core
+      - ZMQ_PUB_PORT=5555
+      - ZMQ_SNAPSHOT_PORT=5556
+    ports:
+      - "8002:8000"
+    depends_on:
+      - core
+    networks:
+      - bitcoin-net
+
+networks:
+  bitcoin-net:
+    driver: bridge
