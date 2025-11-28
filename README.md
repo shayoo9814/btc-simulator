@@ -17,6 +17,7 @@ A distributed system demonstrating the Core-Replica pattern using Python, ZeroMQ
 
     # Replica 2
     curl http://localhost:8002/price
+    curl http://localhost:8002/stats
     ```
 
 ## Architecture
